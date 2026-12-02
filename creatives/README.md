@@ -7,7 +7,25 @@ Alles in diesem Ordner wird aus `build.mjs` erzeugt:
 Gerendert wird mit Chromium (Playwright) aus HTML – dadurch sind Schrift,
 Farben und Abstaende exakt dieselben wie auf der Karriereseite.
 
-## Drei Serien
+## Vier Serien
+
+**`warum*` – der Nutzen als Headline (neueste).** Die Knall-Serie sagte,
+WAS die Stelle ist, aber nicht, was sie dem Bewerber bringt: Beim
+Entfernen der Haken-Liste war das Nutzenargument mit verschwunden. Wer
+scrollt, fragt sich aber nicht „welche Stelle ist das", sondern „warum
+sollte mich das interessieren".
+
+Hier traegt die Riesentypo den Nutzen selbst, der Stellentitel steht
+direkt darunter – als Sticker oder Oberzeile, klar lesbar, aber nicht
+mehr als Erstes.
+
+| Variante | Headline | Ansatz |
+|----------|----------|--------|
+| `warum1-firmenwagen` | „Firmenwagen. Auch privat." | der eine greifbarste Vorteil, riesig |
+| `warum2-zahlen` | 30 / 2× / 1 | alles auf einen Blick, ohne Haken-Liste |
+| `warum3-aufstieg` | „Fuehr dein eigenes Team." | der Aufstieg als Nutzen |
+
+## Drei weitere Serien
 
 **`knall*` – die plakativen (neueste).** Die beiden aelteren Serien teilten
 sich dasselbe Geruest: Logo oben links, Headline, Haken-Liste, runder

@@ -62,6 +62,24 @@ h1 .mwd{font-size:.44em;font-weight:800;letter-spacing:-.01em}
 .jobline{font-family:inherit;font-weight:900;color:${C.teal};
   font-size:calc(var(--h1)*.50);line-height:1.03;letter-spacing:-.022em}
 
+/* --- WARUM-Serie: der Nutzen ist die Headline ----------------------
+   Die Knall-Serie sagte, WAS die Stelle ist, aber nicht, was sie dem
+   Bewerber bringt - beim Entfernen der Haken-Liste war das Argument mit
+   verschwunden. Hier traegt die Riesentypo den Nutzen selbst.        */
+.zahlen{display:grid;gap:calc(var(--u)*.95)}
+.zreihe{display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+/* .zreihe span setzt die kleine Beschriftung und ist spezifischer als
+   .zahl allein - die Zahl braucht deshalb ebenfalls zwei Klassen. */
+.zreihe .zahl{font-weight:900;font-size:calc(var(--hMega)*.74);line-height:.82;
+  letter-spacing:-.05em;color:${C.teal};min-width:calc(var(--hMega)*1.02);
+  text-align:right;white-space:nowrap;display:block;margin-top:0}
+.zreihe b{display:block;font-weight:800;font-size:calc(var(--u)*2.0);
+  line-height:1.1;letter-spacing:-.015em;color:#fff}
+.zreihe span{display:block;font-weight:600;font-size:calc(var(--u)*1.26);
+  color:#9fb6c8;margin-top:calc(var(--u)*.14)}
+.nutzen{font-weight:700;font-size:calc(var(--u)*1.52);line-height:1.34;
+  color:#dce9f2}
+
 /* --- KNALL-Serie ---------------------------------------------------
    Bewusst anders gebaut als alles davor: Vollflaechen statt dunklem
    Verlauf, Typo die ueber den Rand laeuft, schraege Sticker, Duotone.
@@ -505,6 +523,121 @@ const VARIANTEN = {
     ${antwort}
   </div>`;
 }
+,
+
+/* ===== WARUM-SERIE =================================================
+   Jede Variante beantwortet zuerst "was bringt mir das", und nennt die
+   Stelle gleich darunter. Reihenfolge bewusst umgedreht gegenueber der
+   Knall-Serie, wo der Stellentitel die Headline war.
+   ================================================================= */
+
+/* ---- 1 · Der staerkste einzelne Nutzen, riesig -------------------- */
+'warum1-firmenwagen': f => {
+  const kopf = `
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--u)">
+      ${marke}
+      <span class="sticker" style="margin-top:calc(var(--u)*.3)">Projektleiter SHK (m/w/d)</span>
+    </div>
+    <div style="margin-top:calc(var(--u)*1.5);margin-left:calc(var(--u)*-.5)">
+      <div class="mega mega-d" data-einzeilig>Firmen-</div>
+      <div class="mega mega-d" data-einzeilig>wagen.</div>
+      <div class="mega mega-w" data-einzeilig>Auch privat.</div>
+    </div>
+    <div class="nutzen" data-einzeilig style="margin-top:calc(var(--u)*1.1);color:#00243f">
+      Firmenhandy und Tablet dazu &middot; 30 Tage Urlaub &middot; unbefristet</div>`;
+  const balken = `
+    <div style="background:#00243f;margin:0 calc(var(--pad)*-1) calc(var(--pad)*-1);
+         padding:calc(var(--u)*1.3) var(--pad);display:flex;align-items:center;
+         justify-content:space-between;gap:var(--u)">
+      <span class="go" style="color:#fff">Jetzt bewerben ${PFEIL}</span>
+      <span class="klein" style="color:#8fd6d6">METZINGEN &middot; SHK</span>
+    </div>`;
+  if (f.quer) return `
+    <div style="display:flex;height:100%">
+      <div class="flaeche-teal" style="flex:1;display:flex;flex-direction:column;padding:var(--pad)">
+        ${kopf}<div style="margin-top:auto">${balken}</div>
+      </div>
+      <div style="flex:0 0 38%;position:relative;overflow:hidden">${bild('planung')}</div>
+    </div>`;
+  return `
+  <div class="flaeche-teal" style="position:absolute;inset:0"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${kopf}
+    <div style="flex:1;min-height:calc(var(--u)*8);margin:calc(var(--u)*1.2)
+         calc(var(--pad)*-1) 0;overflow:hidden">${bild('planung')}</div>
+    ${balken}
+  </div>`;
+},
+
+/* ---- 2 · Alles auf einen Blick, als Zahlen ------------------------ */
+'warum2-zahlen': f => {
+  const block = `
+    <div class="klein" data-einzeilig style="color:#8fd6d6">
+      PROJEKTLEITER SHK (M/W/D) &middot; METZINGEN</div>
+    <div class="mega mega-w" data-einzeilig
+         style="font-size:calc(var(--hMega)*.52);margin:calc(var(--u)*.7) 0 calc(var(--u)*1.4)">
+      Das bekommst du.</div>
+    <div class="zahlen">
+      <div class="zreihe"><span class="zahl">30</span>
+        <div><b>Tage Urlaub</b><span>im Jahr, unbefristeter Vertrag</span></div></div>
+      <div class="zreihe"><span class="zahl">2&times;</span>
+        <div><b>Sonderzahlung</b><span>Urlaubs- und Weihnachtsgeld</span></div></div>
+      <div class="zreihe"><span class="zahl">1</span>
+        <div><b>Firmenwagen</b><span>auch privat &ndash; plus Handy und Tablet</span></div></div>
+    </div>`;
+  if (f.quer) return `
+    <div style="display:flex;height:100%">
+      <div class="flaeche-tief" style="flex:1;display:flex;flex-direction:column;padding:var(--pad)">
+        ${marke}
+        <div style="margin-top:calc(var(--u)*1.2)">${block}</div>
+        <div style="margin-top:auto;padding-top:calc(var(--u)*1.0)">
+          <span class="go" style="color:${C.teal}">Jetzt bewerben ${PFEIL}</span></div>
+      </div>
+      <div style="flex:0 0 34%;position:relative;overflow:hidden">${bild('zusammen')}</div>
+    </div>`;
+  return `
+  <div class="flaeche-tief" style="position:absolute;inset:0"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${marke}
+    <div style="margin-top:calc(var(--u)*1.4)">${block}</div>
+    <div style="flex:1;min-height:calc(var(--u)*7);margin:calc(var(--u)*1.4)
+         calc(var(--pad)*-1) 0;overflow:hidden">${bild('zusammen')}</div>
+    <div style="background:${C.teal};margin:0 calc(var(--pad)*-1) calc(var(--pad)*-1);
+         padding:calc(var(--u)*1.3) var(--pad);display:flex;align-items:center;
+         justify-content:space-between;gap:var(--u)">
+      <span class="go" style="color:#00243f">Jetzt bewerben ${PFEIL}</span>
+      <span class="klein" style="color:#00243f">OHNE LEBENSLAUF</span>
+    </div>
+  </div>`;
+},
+
+/* ---- 3 · Der Aufstieg als Nutzen ---------------------------------- */
+'warum3-aufstieg': f => `
+  <div class="duo">${bild('team')}</div>
+  <div class="duo-dunkel" style="background:linear-gradient(180deg,
+    rgba(0,25,44,.62) 0%,rgba(0,25,44,.34) 30%,rgba(0,25,44,.84) 72%,
+    rgba(0,25,44,.97) 100%)"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${marke}
+    <div style="margin-top:auto;margin-left:calc(var(--u)*-.5)">
+      <div class="mega mega-w" data-einzeilig>F&uuml;hr dein</div>
+      <div class="mega" data-einzeilig style="color:${C.teal}">eigenes Team.</div>
+    </div>
+    <div class="nutzen" data-einzeilig style="margin-top:calc(var(--u)*1.0)">
+      Eigene Projekte statt Anweisungen. Firmenwagen privat.</div>
+    <div style="margin-top:calc(var(--u)*1.0);display:flex;align-items:center;
+         gap:calc(var(--u)*1.0);flex-wrap:wrap">
+      <span class="sticker sticker-teal" style="transform:rotate(-3deg)">Projektleiter SHK (m/w/d)</span>
+      <span class="klein" style="color:#cfe3ee">METZINGEN &middot; 30 TAGE URLAUB</span>
+    </div>
+    <div style="margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1.1);
+         border-top:calc(var(--u)*.16) solid rgba(255,255,255,.28)">
+      <span class="go" style="color:${C.teal}">Jetzt bewerben ${PFEIL}</span>
+    </div>
+  </div>`
 };
 
 /* ---- Facebook ------------------------------------------------------ */
