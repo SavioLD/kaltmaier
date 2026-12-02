@@ -7,7 +7,28 @@ Alles in diesem Ordner wird aus `build.mjs` erzeugt:
 Gerendert wird mit Chromium (Playwright) aus HTML – dadurch sind Schrift,
 Farben und Abstaende exakt dieselben wie auf der Karriereseite.
 
-## Drei Varianten zur Auswahl
+## Zwei Serien
+
+**`shk*` – die lauten (neuer).** Mehr Wucht, und **SHK steht in der
+Headline** statt klein in der Augenbraue: „Projektleiter" allein sagt
+nichts ueber das Gewerk, und dass eine *Leitung* im SHK-Bereich gesucht
+wird, war damit nicht auf den ersten Blick erkennbar. Dazu Badge
+„Fuehrungsposition", Zeile „Sanitaer · Heizung · Klima" und eine
+ausgesprochene Fuehrungsaussage.
+
+| Variante | Aufbau |
+|----------|--------|
+| `shk1-slab` | Typo dominiert, SHK als Farbblock, Foto unten |
+| `shk2-dufuehrst` | Vollbild, Statement „Du fuehrst." |
+| `shk3-block` | Harter Teal-Block oben, Foto unten |
+
+`shk1-slab` kommt ohne Haken-Liste aus – mit Liste blieb fuer das Foto so
+wenig Hoehe, dass die Koepfe abgeschnitten waren. Quer stehen Typo und
+Foto nebeneinander; gestapelt lief der Inhalt um 170 px ueber. Im
+Quadrat steht die Benefit-Zeile einzeilig, sonst fehlten dem Foto 5 %
+Hoehe fuer die Koepfe.
+
+## Drei ruhigere Varianten
 
 Alle drei bewerben dieselbe Stelle, **Projektleiter (m/w/d)**, und
 unterscheiden sich im Aufbau – nicht nur in der Formulierung. Gedacht
@@ -73,6 +94,9 @@ meldet das Skript es.
 Jeder Fall wird gemeldet:
 
 1. Passt der Inhalt in die Flaeche, oder laeuft er ueber?
+0. Laeuft eine als einzeilig markierte Zeile aus ihrem Kasten? Die
+   Riesentypo der `shk`-Varianten steht auf `nowrap` – sie bricht nicht
+   um, sondern laeuft seitlich heraus, was keine Hoehenpruefung bemerkt.
 2. Laeuft ein Block in seinem **eigenen** Bereich ueber? Eine Liste in
    einem `flex:1`-Bereich mit `overflow:hidden` waechst die Gesamtflaeche
    nicht, verschwindet aber unter dem Button – Punkt 1 uebersieht das.

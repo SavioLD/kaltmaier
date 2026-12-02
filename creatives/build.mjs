@@ -62,6 +62,22 @@ h1 .mwd{font-size:.44em;font-weight:800;letter-spacing:-.01em}
 .jobline{font-family:inherit;font-weight:900;color:${C.teal};
   font-size:calc(var(--h1)*.50);line-height:1.03;letter-spacing:-.022em}
 
+/* --- lautere Varianten: Typo-Wucht, harte Farbflaechen --------------
+   .wucht und .slab stehen bewusst auf nowrap - sie sollen nie umbrechen.
+   Der Generator meldet jede Zeile, die aus ihrem Kasten laeuft.      */
+.badge-teal{display:inline-block;background:${C.teal};color:#fff;font-weight:900;
+  font-size:calc(var(--u)*1.24);letter-spacing:.13em;text-transform:uppercase;
+  padding:calc(var(--u)*.5) calc(var(--u)*1.0);border-radius:calc(var(--u)*.4)}
+.wucht{font-weight:900;text-transform:uppercase;line-height:.86;
+  letter-spacing:-.042em;font-size:var(--hBig);white-space:nowrap}
+.slab{display:inline-block;background:${C.teal};color:#fff;font-weight:900;
+  text-transform:uppercase;line-height:.88;letter-spacing:-.035em;font-size:var(--hBig);
+  padding:0 calc(var(--u)*.52) calc(var(--u)*.16);border-radius:calc(var(--u)*.3);
+  white-space:nowrap}
+.mwd2{font-weight:800;font-size:calc(var(--hBig)*.28);letter-spacing:-.01em;
+  color:#bcd3e4;white-space:nowrap}
+.sparte{font-weight:800;font-size:calc(var(--u)*1.46);letter-spacing:.055em;
+  text-transform:uppercase;color:#8fd6d6;white-space:nowrap}
 .haken{display:grid;gap:calc(var(--u)*.62)}
 .haken li{list-style:none;display:flex;align-items:flex-start;gap:calc(var(--u)*.72);
   font-weight:600;font-size:calc(var(--u)*1.42);line-height:1.26}
@@ -214,7 +230,122 @@ const VARIANTEN = {
     <div style="margin-top:auto">${cta('Jetzt bewerben','Ohne Lebenslauf &middot; wir melden uns pers&ouml;nlich')}</div>
     <div class="foot">bad &amp; heizung Kaltmaier GmbH &middot; Metzingen</div>
   </div>`;
-}
+},
+
+/* ===== LAUTE VARIANTEN =============================================
+   Zwei Dinge anders als bei v1-v3: deutlich mehr Wucht, und "SHK" steht
+   in der Headline statt klein in der Augenbraue. "Projektleiter" allein
+   sagt nichts ueber das Gewerk - das war fuer diese Stelle zu unscharf.
+   =================================================================== */
+
+/* ---- 1 · Slab: Typo dominiert, SHK als Farbblock ------------------
+   Bewusst ohne Haken-Liste: die Variante lebt von der Typo. Mit Liste
+   blieb fuer das Foto so wenig Hoehe, dass die Koepfe abgeschnitten
+   waren. Quer stehen Typo und Foto nebeneinander - gestapelt lief der
+   Inhalt um 170 px ueber.                                            */
+'shk1-slab': f => {
+  const typo = `
+    ${marke}
+    <div style="margin-top:calc(var(--u)*.5)"><span class="badge-teal">F&uuml;hrungsposition</span></div>
+    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*.26)">
+      <div class="wucht" data-einzeilig>Projektleiter</div>
+      <div style="display:flex;align-items:flex-end;gap:calc(var(--u)*.7)">
+        <span class="slab" data-einzeilig>SHK</span>
+        <span class="mwd2" data-einzeilig>(m/w/d)</span>
+      </div>
+    </div>
+    <div class="sparte" data-einzeilig>Sanit&auml;r &middot; Heizung &middot; Klima &middot; Metzingen</div>
+    <div style="font-weight:700;font-size:calc(var(--u)*1.4);color:#dce9f2;line-height:1.3">
+      Du f&uuml;hrst die Monteure und deine Projekte.${f.key === '1x1' ? '' :
+      '<br>Firmenwagen privat &middot; 30 Tage Urlaub &middot; unbefristet'}</div>`;
+
+  if (f.quer) return `
+    <div style="display:flex;height:100%">
+      <div style="flex:1;display:flex;flex-direction:column;padding:var(--pad);
+           gap:calc(var(--u)*.8)">
+        ${typo}
+        <div style="margin-top:auto">${cta('Jetzt bewerben','In unter 60 Sekunden &middot; ohne Lebenslauf')}</div>
+      </div>
+      <div style="flex:0 0 42%;position:relative;overflow:hidden">
+        ${bild('planung')}
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,
+          rgba(0,49,92,.70) 0%,rgba(0,36,64,.06) 42%,rgba(0,36,64,0) 100%)"></div>
+      </div>
+    </div>`;
+
+  return `
+  <div style="display:flex;flex-direction:column;height:100%;padding:var(--pad);
+       gap:calc(var(--u)*.9)">
+    ${typo}
+    <div style="flex:1;min-height:calc(var(--u)*9);margin-top:calc(var(--u)*.4);
+         border-radius:calc(var(--u)*1.1);overflow:hidden;background:#0a2b47">
+      ${bild('planung')}
+    </div>
+    ${cta('Jetzt bewerben','In unter 60 Sekunden &middot; ohne Lebenslauf')}
+    <div class="foot">bad &amp; heizung Kaltmaier GmbH &middot; Metzingen</div>
+  </div>`;
+},
+
+/* ---- 2 · Statement auf Vollbild ----------------------------------- */
+'shk2-dufuehrst': f => `
+  <div style="position:absolute;inset:0">${bild('team')}</div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,
+    rgba(0,36,64,.86) 0%,rgba(0,36,64,.42) 20%,rgba(0,36,64,.52) 40%,
+    rgba(0,36,64,.93) 66%,rgba(0,36,64,.98) 100%)"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${marke}
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.85)">
+      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*.2)">
+        <div class="wucht" data-einzeilig>Du f&uuml;hrst.</div>
+        <div style="display:flex;align-items:flex-end;gap:calc(var(--u)*.7)">
+          <span class="slab" data-einzeilig>SHK</span>
+          <span class="mwd2" data-einzeilig>Projektleiter (m/w/d)</span>
+        </div>
+      </div>
+      <div class="sparte" data-einzeilig>Sanit&auml;r &middot; Heizung &middot; Klima &middot; Metzingen</div>
+      <ul class="haken">
+        ${li('Meister, Techniker oder Ingenieur SHK')}
+        ${li('Firmenwagen, auch privat &ndash; plus Handy und Tablet')}
+        ${li('30 Tage Urlaub, unbefristet')}
+      </ul>
+      ${cta('Jetzt bewerben','Vier kurze Fragen &middot; kein Anschreiben')}
+      <div class="foot">bad &amp; heizung Kaltmaier GmbH &middot; Metzingen</div>
+    </div>
+  </div>`,
+
+/* ---- 3 · Harter Farbblock oben, Foto unten ------------------------ */
+'shk3-block': f => `
+  <div style="display:flex;flex-direction:column;height:100%">
+    <div style="background:${C.tealBtn};padding:var(--pad);display:flex;
+         flex-direction:column;gap:calc(var(--u)*.7)">
+      ${marke}
+      <div style="display:flex;flex-direction:column;gap:calc(var(--u)*.18);
+           margin-top:calc(var(--u)*.4)">
+        <div class="wucht" data-einzeilig>Projektleiter</div>
+        <div style="display:flex;align-items:flex-end;gap:calc(var(--u)*.7)">
+          <span class="wucht" data-einzeilig style="color:#00243f">SHK</span>
+          <span class="mwd2" data-einzeilig style="color:#d8f0f0">(m/w/d)</span>
+        </div>
+      </div>
+      <div class="sparte" data-einzeilig style="color:#d8f0f0">
+        Sanit&auml;r &middot; Heizung &middot; Klima &middot; Du f&uuml;hrst das Team</div>
+    </div>
+    <div style="position:relative;flex:1;min-height:calc(var(--u)*8);overflow:hidden">
+      ${bild('zusammen')}
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,
+        rgba(0,36,64,.10) 0%,rgba(0,36,64,.34) 40%,rgba(0,36,64,.95) 88%)"></div>
+      <div style="position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);
+           display:flex;flex-direction:column;gap:calc(var(--u)*.8)">
+        <ul class="haken">
+          ${li('Meister, Techniker oder Ingenieur SHK')}
+          ${li('Firmenwagen, auch privat')}
+          ${li('30 Tage Urlaub, unbefristet')}
+        </ul>
+        ${cta('Jetzt bewerben','Ohne Lebenslauf &middot; wir melden uns pers&ouml;nlich')}
+      </div>
+    </div>
+  </div>`
 };
 
 /* ---- Facebook ------------------------------------------------------ */
@@ -247,11 +378,11 @@ const seite = inner => `<!doctype html><html lang="de"><head><meta charset="utf-
 <style>${BASE}</style></head><body>${inner}</body></html>`;
 
 const FORMATE = [
-  { key:'1x1',  w:1080, h:1080, u:19, pad:50, h1:88,  gap:17, v1Foto:'43%' },
-  { key:'4x5',  w:1080, h:1350, u:20, pad:54, h1:100, gap:21, v1Foto:'51%' },
-  { key:'9x16', w:1080, h:1920, u:22, pad:60, h1:116, gap:27, v1Foto:'57%' },
+  { key:'1x1',  w:1080, h:1080, u:19, pad:50, h1:88,  gap:17, v1Foto:'43%', hBig:112 },
+  { key:'4x5',  w:1080, h:1350, u:20, pad:54, h1:100, gap:21, v1Foto:'51%', hBig:118 },
+  { key:'9x16', w:1080, h:1920, u:22, pad:60, h1:116, gap:27, v1Foto:'57%', hBig:124 },
   /* Querformat 1,91:1 - Metas Standard fuer die Feed-Querplatzierung */
-  { key:'quer', w:1200, h:628,  u:16, pad:40, h1:64,  gap:13, quer:true }
+  { key:'quer', w:1200, h:628,  u:16, pad:40, h1:64,  gap:13, quer:true,     hBig:72 }
 ];
 
 /* =====================================================================
@@ -308,16 +439,26 @@ async function render(html, w, h, datei, pruefen = true) {
          die Gesamtflaeche waechst - etwa eine Liste in einem flex:1-Bereich
          mit overflow:hidden. Genau das wuerde die Flaechenpruefung
          uebersehen, deshalb jeden Innenbereich einzeln vergleichen. */
+      /* .wucht und .slab stehen auf nowrap: statt umzubrechen laufen sie
+         aus ihrem Kasten. Das faengt keine Hoehenpruefung - deshalb die
+         Breite jedes als einzeilig markierten Elements vergleichen. */
+      let breit = null;
+      el.querySelectorAll('[data-einzeilig]').forEach(k => {
+        if (k.scrollWidth > k.clientWidth + 2)
+          breit = { text: (k.textContent || '').trim().slice(0, 28),
+                    ist: k.scrollWidth, soll: k.clientWidth };
+      });
       let innen = null;
       el.querySelectorAll('.haken, .media').forEach(k => {
         if (k.scrollHeight > k.clientHeight + 2)
           innen = { was: k.className || 'block', ist: k.scrollHeight, soll: k.clientHeight };
       });
-      return { soll: el.clientHeight, ist: el.scrollHeight, zeilen, innen };
+      return { soll: el.clientHeight, ist: el.scrollHeight, zeilen, innen, breit };
     });
     if (c.ist > c.soll) { console.log(`  !! ${datei}: Inhalt ${c.ist}px > Flaeche ${c.soll}px`); warnungen++; }
     if (c.zeilen > 1)   { console.log(`  !! ${datei}: Stellentitel bricht auf ${c.zeilen} Zeilen um`); warnungen++; }
     if (c.innen)        { console.log(`  !! ${datei}: "${c.innen.was}" laeuft im eigenen Bereich ueber (${c.innen.ist} > ${c.innen.soll}px)`); warnungen++; }
+    if (c.breit)        { console.log(`  !! ${datei}: "${c.breit.text}" ist zu breit (${c.breit.ist} > ${c.breit.soll}px)`); warnungen++; }
     schnitt.forEach(s => { if (!s.ok) {
       console.log(`  !! ${datei}: Koepfe passen nicht - sichtbar ${(s.sichtbar*100).toFixed(0)}%, noetig ${(s.noetig*100).toFixed(0)}%`);
       warnungen++;
@@ -332,7 +473,7 @@ async function render(html, w, h, datei, pruefen = true) {
 for (const [name, bau] of Object.entries(VARIANTEN)) {
   for (const f of FORMATE) {
     const stil = `width:${f.w}px;height:${f.h}px;--u:${f.u}px;--pad:${f.pad}px;` +
-                 `--h1:${f.h1}px;--gap:${f.gap}px`;
+                 `--h1:${f.h1}px;--gap:${f.gap}px;--hBig:${f.hBig}px`;
     await render(`<div class="canvas" style="${stil}">${bau(f)}</div>`, f.w, f.h, `${name}-${f.key}.png`);
   }
 }
