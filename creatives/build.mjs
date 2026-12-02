@@ -62,6 +62,35 @@ h1 .mwd{font-size:.44em;font-weight:800;letter-spacing:-.01em}
 .jobline{font-family:inherit;font-weight:900;color:${C.teal};
   font-size:calc(var(--h1)*.50);line-height:1.03;letter-spacing:-.022em}
 
+/* --- KNALL-Serie ---------------------------------------------------
+   Bewusst anders gebaut als alles davor: Vollflaechen statt dunklem
+   Verlauf, Typo die ueber den Rand laeuft, schraege Sticker, Duotone.
+   Keine Haken-Liste, kein abgerundeter Button - die wiederholten
+   Bausteine waren der Grund, warum sechs Motive wie eines wirkten.   */
+.flaeche-teal{background:${C.teal}}
+.flaeche-tief{background:#00192c}
+/* Riesentypo, darf bewusst ueber den Rand laufen (kein data-einzeilig) */
+.mega{font-weight:900;text-transform:uppercase;line-height:.80;
+  letter-spacing:-.055em;font-size:var(--hMega);white-space:nowrap}
+.mega-w{color:#fff} .mega-d{color:#00243f}
+.sticker{display:inline-block;background:#fff;color:#00243f;font-weight:900;
+  text-transform:uppercase;letter-spacing:.09em;font-size:calc(var(--u)*1.2);
+  padding:calc(var(--u)*.56) calc(var(--u)*1.1);transform:rotate(-5deg);
+  box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.4) rgba(0,25,44,.34)}
+.sticker-teal{background:${C.teal};color:#fff}
+/* Duotone: Graustufen + Teal per Blend, dann abdunkeln */
+.duo{position:absolute;inset:0;overflow:hidden}
+.duo img{filter:grayscale(1) contrast(1.22) brightness(.88)}
+.duo::after{content:"";position:absolute;inset:0;background:${C.teal};
+  mix-blend-mode:color}
+.duo-dunkel{position:absolute;inset:0}
+/* Handlungsaufruf als Typo, nicht als Kasten */
+.go{display:flex;align-items:center;gap:calc(var(--u)*.8);font-weight:900;
+  text-transform:uppercase;letter-spacing:-.02em;font-size:calc(var(--u)*2.3)}
+.go svg{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);stroke:currentColor;
+  fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.klein{font-weight:700;font-size:calc(var(--u)*1.24);letter-spacing:.04em}
+
 /* --- lautere Varianten: Typo-Wucht, harte Farbflaechen --------------
    .wucht und .slab stehen bewusst auf nowrap - sie sollen nie umbrechen.
    Der Generator meldet jede Zeile, die aus ihrem Kasten laeuft.      */
@@ -346,6 +375,136 @@ const VARIANTEN = {
       </div>
     </div>
   </div>`
+,
+
+/* ===== KNALL-SERIE ==================================================
+   Anderes Geruest: Vollflaeche, Typo ueber den Rand, schraeger Sticker,
+   Duotone. Ohne Haken-Liste und ohne Button-Kasten.
+   ================================================================== */
+
+/* ---- 1 · Teal-Vollflaeche, Typo bis an den Rand ------------------- */
+'knall1-teal': f => {
+  const kopf = `
+    <div style="display:flex;align-items:flex-start;justify-content:space-between">
+      ${marke}
+      <span class="sticker" style="margin-top:calc(var(--u)*.3)">m/w/d &middot; Metzingen</span>
+    </div>
+    <div style="margin-top:calc(var(--u)*1.6);margin-left:calc(var(--u)*-.5)">
+      <div class="mega mega-d" data-einzeilig>Projekt-</div>
+      <div class="mega mega-d" data-einzeilig>Leiter</div>
+      <div class="mega mega-w" data-einzeilig>SHK</div>
+    </div>
+    <div class="klein" style="margin-top:calc(var(--u)*1.1);color:#00243f">
+      SANIT&Auml;R &middot; HEIZUNG &middot; KLIMA &nbsp;|&nbsp; DU F&Uuml;HRST DIE MONTEURE</div>`;
+  const balken = `
+    <div style="background:#00243f;margin:0 calc(var(--pad)*-1) calc(var(--pad)*-1);
+         padding:calc(var(--u)*1.3) var(--pad);display:flex;align-items:center;
+         justify-content:space-between;gap:var(--u)">
+      <span class="go" style="color:#fff">Jetzt bewerben ${PFEIL}</span>
+      <span class="klein" style="color:#8fd6d6">OHNE LEBENSLAUF</span>
+    </div>`;
+
+  /* Quer waere der Fotostreifen so flach, dass nur 16 % der Bildhoehe
+     sichtbar blieben - die Koepfe fielen raus. Deshalb volle Spalte. */
+  if (f.quer) return `
+    <div style="display:flex;height:100%">
+      <div class="flaeche-teal" style="flex:1;display:flex;flex-direction:column;
+           padding:var(--pad)">
+        ${kopf}
+        <div style="margin-top:auto">${balken}</div>
+      </div>
+      <div style="flex:0 0 40%;position:relative;overflow:hidden">${bild('planung')}</div>
+    </div>`;
+
+  return `
+  <div class="flaeche-teal" style="position:absolute;inset:0"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${kopf}
+    <div style="flex:1;min-height:calc(var(--u)*8);margin:calc(var(--u)*1.2)
+         calc(var(--pad)*-1) 0;overflow:hidden">${bild('planung')}</div>
+    ${balken}
+  </div>`;
+},
+
+/* ---- 2 · Duotone, Statement ueber dem Bild ------------------------ */
+'knall2-duotone': f => `
+  <div class="duo">${bild('zusammen')}</div>
+  <div class="duo-dunkel" style="background:linear-gradient(180deg,
+    rgba(0,25,44,.58) 0%,rgba(0,25,44,.30) 34%,rgba(0,25,44,.80) 74%,
+    rgba(0,25,44,.96) 100%)"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${marke}
+    <div style="margin-top:auto;margin-left:calc(var(--u)*-.5)">
+      <div class="mega mega-w" data-einzeilig>Dein Meister-</div>
+      <div class="mega mega-w" data-einzeilig>brief. Deine</div>
+      <div class="mega" data-einzeilig style="color:${C.teal}">Baustelle.</div>
+    </div>
+    <div style="margin-top:calc(var(--u)*1.3);display:flex;align-items:center;
+         gap:calc(var(--u)*1.0);flex-wrap:wrap">
+      <span class="sticker sticker-teal" style="transform:rotate(-3deg)">Projektleiter SHK (m/w/d)</span>
+      <span class="klein" style="color:#cfe3ee">METZINGEN &middot; FIRMENWAGEN PRIVAT</span>
+    </div>
+    <div style="margin-top:calc(var(--u)*1.5);padding-top:calc(var(--u)*1.1);
+         border-top:calc(var(--u)*.16) solid rgba(255,255,255,.28)">
+      <span class="go" style="color:${C.teal}">Jetzt bewerben ${PFEIL}</span>
+    </div>
+  </div>`,
+
+/* ---- 3 · Frage auf Tiefschwarzblau, Antwort als Farbblock ---------
+   Quer waere das Fotoband so flach, dass nur 23 % der Bildhoehe
+   sichtbar blieben. Dort steht das Foto als volle Spalte rechts.   */
+'knall3-frage': f => {
+  const frage = `
+    <div style="margin-left:calc(var(--u)*-.5)">
+      <div class="mega mega-w" data-einzeilig>Zu lange</div>
+      <div class="mega mega-w" data-einzeilig>nur Monteur?</div>
+    </div>`;
+  const antwort = `
+    <div class="flaeche-teal" style="padding:calc(var(--u)*1.5) var(--pad);
+         margin:0 calc(var(--pad)*-1) calc(var(--pad)*-1)">
+      <div class="mega mega-d" data-einzeilig
+           style="font-size:calc(var(--hMega)*.42)">Werde Projektleiter SHK</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;
+           gap:var(--u);margin-top:calc(var(--u)*.9)">
+        <span class="go" style="color:#00243f">Jetzt bewerben ${PFEIL}</span>
+        <span class="klein" style="color:#00243f">M/W/D &middot; METZINGEN</span>
+      </div>
+    </div>`;
+
+  if (f.quer) return `
+    <div style="display:flex;height:100%">
+      <div class="flaeche-tief" style="flex:1;display:flex;flex-direction:column;
+           padding:var(--pad)">
+        ${marke}
+        <div style="margin-top:calc(var(--u)*1.4)">${frage}</div>
+        <div style="margin-top:auto">${antwort}</div>
+      </div>
+      <div style="flex:0 0 36%;position:relative;overflow:hidden">
+        ${bild('technik')}
+        <span class="sticker" style="position:absolute;right:calc(var(--u)*1.4);
+              top:calc(var(--u)*1.4)">30 Tage Urlaub</span>
+      </div>
+    </div>`;
+
+  return `
+  <div class="flaeche-tief" style="position:absolute;inset:0"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;
+       height:100%;padding:var(--pad)">
+    ${marke}
+    <div style="margin-top:calc(var(--u)*1.7)">${frage}</div>
+    <div style="position:relative;flex:1;min-height:calc(var(--u)*9);
+         margin:calc(var(--u)*1.4) calc(var(--pad)*-1) 0;overflow:hidden">
+      ${bild('technik')}
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,
+        rgba(0,25,44,.18) 0%,rgba(0,25,44,.26) 55%,rgba(0,25,44,.60) 100%)"></div>
+      <span class="sticker" style="position:absolute;right:var(--pad);
+            top:calc(var(--u)*1.2)">30 Tage Urlaub</span>
+    </div>
+    ${antwort}
+  </div>`;
+}
 };
 
 /* ---- Facebook ------------------------------------------------------ */
@@ -378,11 +537,11 @@ const seite = inner => `<!doctype html><html lang="de"><head><meta charset="utf-
 <style>${BASE}</style></head><body>${inner}</body></html>`;
 
 const FORMATE = [
-  { key:'1x1',  w:1080, h:1080, u:19, pad:50, h1:88,  gap:17, v1Foto:'43%', hBig:112 },
-  { key:'4x5',  w:1080, h:1350, u:20, pad:54, h1:100, gap:21, v1Foto:'51%', hBig:118 },
-  { key:'9x16', w:1080, h:1920, u:22, pad:60, h1:116, gap:27, v1Foto:'57%', hBig:124 },
+  { key:'1x1',  w:1080, h:1080, u:19, pad:50, h1:88,  gap:17, v1Foto:'43%', hBig:112, hMega:132 },
+  { key:'4x5',  w:1080, h:1350, u:20, pad:54, h1:100, gap:21, v1Foto:'51%', hBig:118, hMega:146 },
+  { key:'9x16', w:1080, h:1920, u:22, pad:60, h1:116, gap:27, v1Foto:'57%', hBig:124, hMega:146 },
   /* Querformat 1,91:1 - Metas Standard fuer die Feed-Querplatzierung */
-  { key:'quer', w:1200, h:628,  u:16, pad:40, h1:64,  gap:13, quer:true,     hBig:72 }
+  { key:'quer', w:1200, h:628,  u:16, pad:40, h1:64,  gap:13, quer:true,     hBig:72,  hMega:92 }
 ];
 
 /* =====================================================================
@@ -473,7 +632,7 @@ async function render(html, w, h, datei, pruefen = true) {
 for (const [name, bau] of Object.entries(VARIANTEN)) {
   for (const f of FORMATE) {
     const stil = `width:${f.w}px;height:${f.h}px;--u:${f.u}px;--pad:${f.pad}px;` +
-                 `--h1:${f.h1}px;--gap:${f.gap}px;--hBig:${f.hBig}px`;
+                 `--h1:${f.h1}px;--gap:${f.gap}px;--hBig:${f.hBig}px;--hMega:${f.hMega}px`;
     await render(`<div class="canvas" style="${stil}">${bau(f)}</div>`, f.w, f.h, `${name}-${f.key}.png`);
   }
 }

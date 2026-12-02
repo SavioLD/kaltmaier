@@ -7,7 +7,32 @@ Alles in diesem Ordner wird aus `build.mjs` erzeugt:
 Gerendert wird mit Chromium (Playwright) aus HTML – dadurch sind Schrift,
 Farben und Abstaende exakt dieselben wie auf der Karriereseite.
 
-## Zwei Serien
+## Drei Serien
+
+**`knall*` – die plakativen (neueste).** Die beiden aelteren Serien teilten
+sich dasselbe Geruest: Logo oben links, Headline, Haken-Liste, runder
+Teal-Button, Fusszeile. Sechs Motive, die wie eines wirkten. Diese Serie
+bricht das bewusst auf:
+
+* Vollflaechen statt dunklem Verlauf – eine komplett teal-farbene Anzeige
+  faellt in Facebooks hellem UI staerker auf als noch ein dunkelblaues Bild
+* Typo laeuft bis an den Rand statt im Satzspiegel zu sitzen
+* Schraege Sticker statt gerader Chips
+* Duotone-Foto als Textur, Schrift darueber
+* Kein Button-Kasten: der Handlungsaufruf ist selbst Typo mit Pfeil
+* Keine Haken-Liste
+
+| Variante | Aufbau |
+|----------|--------|
+| `knall1-teal` | Teal-Vollflaeche, Riesentypo, Foto randlos, Navy-Balken |
+| `knall2-duotone` | Teamfoto in Duotone, Statement „Dein Meisterbrief. Deine Baustelle." |
+| `knall3-frage` | Tiefblau, „Zu lange nur Monteur?", Antwort als Teal-Block |
+
+`knall1` und `knall3` stellen im Querformat Typo und Foto nebeneinander:
+als flacher Streifen blieben nur 16 bzw. 23 % der Bildhoehe sichtbar, die
+Koepfe fielen heraus.
+
+## Zwei aeltere Serien
 
 **`shk*` – die lauten (neuer).** Mehr Wucht, und **SHK steht in der
 Headline** statt klein in der Augenbraue: „Projektleiter" allein sagt
